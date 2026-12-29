@@ -1318,7 +1318,7 @@ const place=m=>{pmode=m;const mob=isMob();if(isLand()){const T={left:[.82,.22,.4
  // phones: these sections centre the vox in the space between the header and the text, and three of them use more of it. [size, how tall the vox is at size 1 as a share of the screen's width]
  const R=mob&&curSec&&(m==='side'||m==='far')&&{when:[.8,.57],wisdomcircle:[1,.33],about:[.98,.49],before:[.55,.6],sage:[.62,.69,.31]}[curSec.id],t=R&&curSec.querySelector('.lab .k');
  if(t){const H0=innerHeight,b=t.getBoundingClientRect().top-curSec.getBoundingClientRect().top,f=b-64;want.y=Math.min(R[2]||.3,(64+f/2)/H0);const room=2*Math.min(want.y*H0-64,b-want.y*H0)-24;want.s=Math.min(R[0],Math.max(L[2]*.8,room/(R[1]*Math.min(W0,H0))))}};
-const ROUND=['hourglass','ring'];let swayG=0,rollOff=0,dragAng=0,tiltOff=0,drag=null,moved=0,mx=-9999,my=-9999,hoverT=0,needle=0;
+const ROUND=['ring'];let swayG=0,rollOff=0,dragAng=0,tiltOff=0,drag=null,moved=0,mx=-9999,my=-9999,hoverT=0,needle=0;
 // touch has no hover: a finger turns the shape and double-taps it, but never pushes pixels aside, so nothing is left behind when it lifts
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;cv.classList.add('grabbing');if(e.pointerType==='touch')mx=my=-9999});
 addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){mx=e.clientX;my=e.clientY}if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);
